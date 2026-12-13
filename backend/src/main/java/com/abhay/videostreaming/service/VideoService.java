@@ -18,7 +18,7 @@ public class VideoService {
     }
 
     public List<Video> getPublishedVideos() {
-        return videoRepository.findByStatusOrderByCreatedAtDesc(
+        return videoRepository.findByStatusAndR2ObjectKeyIsNotNull(
                 VideoStatus.READY);
     }
 

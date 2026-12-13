@@ -9,5 +9,5 @@ import java.util.UUID;
 
 public interface VideoRepository extends JpaRepository<Video, UUID> {
 
-    List<Video> findByStatusOrderByCreatedAtDesc(VideoStatus status);
+    List<Video> findByStatusAndR2ObjectKeyIsNotNull(VideoStatus status);
 }

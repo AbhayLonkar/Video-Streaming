@@ -34,6 +34,9 @@ public class Video {
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "r2_object_key", unique = true)
+    private String r2ObjectKey;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
@@ -110,5 +113,13 @@ public class Video {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public String getR2ObjectKey() {
+        return r2ObjectKey;
+    }
+
+    public void setR2ObjectKey(String r2ObjectKey) {
+        this.r2ObjectKey = r2ObjectKey;
     }
 }
