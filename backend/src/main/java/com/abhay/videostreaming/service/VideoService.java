@@ -1,11 +1,14 @@
+
 package com.abhay.videostreaming.service;
 
 import com.abhay.videostreaming.entity.Video;
 import com.abhay.videostreaming.enums.VideoStatus;
 import com.abhay.videostreaming.repository.VideoRepository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import java.util.List;
+
 import java.util.UUID;
 
 @Service
@@ -17,14 +20,16 @@ public class VideoService {
         this.videoRepository = videoRepository;
     }
 
-    public List<Video> getPublishedVideos() {
+    public Page<Video> getPublishedVideos(Pageable pageable) {
         return videoRepository.findByStatusAndR2ObjectKeyIsNotNull(
-                VideoStatus.READY);
+                VideoStatus.READY,
+                pageable);
     }
 
     public Video getVideoById(UUID id) {
         return videoRepository.findById(id)
                 .filter(video -> video.getStatus() == VideoStatus.READY)
+                .filter(video -> video.getR2ObjectKey() != null)
                 .orElseThrow(() -> new RuntimeException("Video not found: " + id));
     }
 
